@@ -9,17 +9,17 @@ ref : https://github.com/skipgram/modern-nlp-in-python/blob/master/executable/Mo
 This tutorial features an end-to-end data science & natural language processing pipeline, starting with raw data and running through preparing, modeling, visualizing, and analyzing the data. We'll touch on the following points:
 
 * A tour of the dataset
-* Introduction to text processing with spaCy
+* Text processing with spaCy
 * Automatic phrase modeling
 * Topic modeling with LDA
 * Visualizing topic models with pyLDAvis
 * Word vector models with word2vec
 * Visualizing word2vec with t-SNE
 
-### The Yelp Dataset
+### A tour of the dataset
 
+#### The Yelp Dataset
 The [Yelp Dataset](https://www.yelp.com/dataset_challenge/) is a dataset published by the business review service Yelp for academic research and educational purposes.
-
 ```
 import os
 import codecs
@@ -37,7 +37,6 @@ with codecs.open(review_json_filepath, encoding='utf_8') as f:
 print first_business_record
 print first_review_record
 ```
-
 * Read in each business record and convert it to a Python dict
 * Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
 * Create a frozenset of the business IDs for restaurants, which we'll use in the next step
@@ -102,7 +101,7 @@ review_count += 1
 
 print u'''Text from {:,} restaurant reviews written to the new txt file.'''.format(review_count)    
 ```
-
+### Text processing with spaCy
 ```
 import spacy
 import pandas as pd
