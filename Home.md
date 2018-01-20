@@ -144,3 +144,4 @@ token_shape = [token.shape_ for token in parsed_review]
 pd.DataFrame(zip(token_text, token_prob, token_lemma, token_shape),
              columns=['token_text', 'token_prob', 'token_lemma', 'token_shape'])
 ```
+### Automatic phrase modeling
