@@ -102,3 +102,46 @@ review_count += 1
 
 print u'''Text from {:,} restaurant reviews written to the new txt file.'''.format(review_count)    
 ```
+
+```
+import spacy
+import pandas as pd
+import itertools as it
+
+nlp = spacy.load('en')
+```
+* Sentence detection and segmentation ?
+* Named entity detection ?
+* Part of speech tagging ?
+* Stemming/Lemmatization and shape analysis ?
+* Relative Frequency of tokens ?
+```
+with codecs.open(review_txt_filepath, encoding='utf_8') as f:
+    sample_review = list(it.islice(f, 8, 9))[0]
+    sample_review = sample_review.replace('\\n', '\n')
+        
+parsed_review = nlp(sample_review)
+# Sentence segmentation
+for num, sentence in enumerate(parsed_review.sents):
+    print 'Sentence {}:'.format(num + 1)
+    print sentence
+    print ''
+
+# Named Entity detection
+for num, entity in enumerate(parsed_review.ents):
+    print 'Entity {}:'.format(num + 1), entity, '-', entity.label_
+    print ''
+
+# Part of speech tagging
+token_text = [token.orth_ for token in parsed_review]
+token_pos = [token.pos_ for token in parsed_review]
+pd.DataFrame(zip(token_text, token_pos),
+             columns=['token_text', 'part_of_speech'])
+
+# Stemming/Lemmatization and shape analysis
+token_lemma = [token.lemma_ for token in parsed_review]
+token_prob  = [token.prob for token in parsed_review]
+token_shape = [token.shape_ for token in parsed_review]
+pd.DataFrame(zip(token_text, token_prob, token_lemma, token_shape),
+             columns=['token_text', 'token_prob', 'token_lemma', 'token_shape'])
+```
