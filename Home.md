@@ -38,6 +38,7 @@ bigram_model_filepath = os.path.join(intermediate_directory, 'bigram_model_all')
 bigram_sentences_filepath = os.path.join(intermediate_directory,'bigram_sentences_all.txt')
 trigram_model_filepath = os.path.join(intermediate_directory,'trigram_model_all')
 trigram_sentences_filepath = os.path.join(intermediate_directory,'trigram_sentences_all.txt')
+trigram_reviews_filepath = os.path.join(intermediate_directory,'trigram_transformed_reviews_all.txt')
 ```
 * Read in each business record and convert it to a Python dict
 * Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
@@ -146,4 +147,24 @@ with codecs.open(trigram_sentences_filepath, 'w', encoding='utf_8') as f:
     for bigram_sentence in bigram_sentences:
         trigram_sentence = u' '.join(trigram_model[bigram_sentence])
         f.write(trigram_sentence + '\n')
+```
+Run the complete text of the reviews through a pipeline which does normalization, phrase models and remove stopwords.
+```
+with codecs.open(trigram_reviews_filepath, 'w', encoding='utf_8') as f:
+        
+    for parsed_review in nlp.pipe(line_review(review_txt_filepath),batch_size=10000, n_threads=4):
+            
+        # lemmatize the text, removing punctuation and whitespace
+        unigram_review = [token.lemma_ for token in parsed_review if not punct_space(token)]
+            
+        # apply the first-order and second-order phrase models
+        bigram_review = bigram_model[unigram_review]
+        trigram_review = trigram_model[bigram_review]
+            
+        # remove any remaining stopwords
+        trigram_review = [term for term in trigram_review if term not in spacy.en.STOPWORDS]
+            
+        # write the transformed review as a line in the new file
+        trigram_review = u' '.join(trigram_review)
+        f.write(trigram_review + '\n')
 ```
