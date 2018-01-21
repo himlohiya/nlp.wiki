@@ -17,3 +17,8 @@ LDA injects a third layer into this conceptual model.
 
 LDA makes a prior assumption that the (document, topic) and (topic, token) mixtures follow Dirichlet probability distributions. This assumption encourages documents to consist mostly of a handful of topics, and topics to consist mostly of a modest set of the tokens.
 ![](https://camo.githubusercontent.com/c9c0a5734a0327838cb98052f4197d2f195b28f2/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f736b69706772616d2d696d616765732f4c44412e706e67)
+
+LDA is fully unsupervised. 
+The topics are "discovered" automatically from the data by trying to maximize the likelihood of observing the documents in your corpus. 
+
+Gensim offers a high-performance parallelized implementation of LDA with its LdaMulticore class.
