@@ -23,27 +23,26 @@ The [Yelp Dataset](https://www.yelp.com/dataset_challenge/) is a dataset publish
 ```
 import os
 import codecs
-
+import json
+from gensim.models import Phrases
+from gensim.models.word2vec import LineSentence
+```
+```
 data_directory = os.path.join('..', 'data','yelp_dataset_challenge_academic_dataset')
 businesses_filepath = os.path.join(data_directory,'yelp_academic_dataset_business.json')
 review_json_filepath = os.path.join(data_directory,'yelp_academic_dataset_review.json')
-
-with codecs.open(businesses_filepath, encoding='utf_8') as f:
-    first_business_record = f.readline()
-
-with codecs.open(review_json_filepath, encoding='utf_8') as f:
-    first_review_record = f.readline()
-    
-print first_business_record
-print first_review_record
+intermediate_directory = os.path.join('..', 'intermediate')
+review_txt_filepath = os.path.join(intermediate_directory,'review_text_all.txt')
+unigram_sentences_filepath = os.path.join(intermediate_directory,'unigram_sentences_all.txt')
+bigram_model_filepath = os.path.join(intermediate_directory, 'bigram_model_all')
+bigram_sentences_filepath = os.path.join(intermediate_directory,'bigram_sentences_all.txt')
+trigram_model_filepath = os.path.join(intermediate_directory,'trigram_model_all')
+trigram_sentences_filepath = os.path.join(intermediate_directory,'trigram_sentences_all.txt')
 ```
 * Read in each business record and convert it to a Python dict
 * Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
 * Create a frozenset of the business IDs for restaurants, which we'll use in the next step
-
 ```
-import json
-
 restaurant_ids = set()
 
 # open the businesses file
@@ -72,32 +71,26 @@ print '{:,}'.format(len(restaurant_ids)), u'restaurants in the dataset.'
 Next, we will create a new file that contains only the text from reviews about restaurants, with one review per line in the file.
 
 ```
-intermediate_directory = os.path.join('..', 'intermediate')
-
-review_txt_filepath = os.path.join(intermediate_directory,'review_text_all.txt')
-```
-
-```
 review_count = 0
 
 # create & open a new file in write mode
 with codecs.open(review_txt_filepath, 'w', encoding='utf_8') as review_txt_file:
 
-# open the existing review json file
-with codecs.open(review_json_filepath, encoding='utf_8') as review_json_file:
+    # open the existing review json file
+    with codecs.open(review_json_filepath, encoding='utf_8') as review_json_file:
 
-# loop through all reviews in the existing file and convert to dict
-for review_json in review_json_file:
-    review = json.loads(review_json)
+        # loop through all reviews in the existing file and convert to dict
+        for review_json in review_json_file:
+            review = json.loads(review_json)
 
-# if this review is not about a restaurant, skip to the next one
-if review[u'business_id'] not in restaurant_ids:
-    continue
+        # if this review is not about a restaurant, skip to the next one
+        if review[u'business_id'] not in restaurant_ids:
+            continue
 
-# write the restaurant review as a line in the new file
-# escape newline characters in the original review text
-review_txt_file.write(review[u'text'].replace('\n', '\\n') + '\n')
-review_count += 1
+        # write the restaurant review as a line in the new file
+        # escape newline characters in the original review text
+        review_txt_file.write(review[u'text'].replace('\n', '\\n') + '\n')
+        review_count += 1
 
 print u'''Text from {:,} restaurant reviews written to the new txt file.'''.format(review_count)    
 ```
@@ -126,7 +119,6 @@ def lemmatized_sentence_corpus(filename):
 ```
 Loop over the original review text, segmenting the reviews into individual sentences and normalizing the text.
 ```
-unigram_sentences_filepath = os.path.join(intermediate_directory,'unigram_sentences_all.txt')
 with codecs.open(unigram_sentences_filepath, 'w', encoding='utf_8') as f:
     for sentence in lemmatized_sentence_corpus(review_txt_filepath):
         f.write(sentence + '\n')
@@ -135,21 +127,23 @@ with codecs.open(unigram_sentences_filepath, 'w', encoding='utf_8') as f:
 Learning combinations of tokens that together represent meaningful multi-word concepts. 
 We turn to the indispensible gensim library to help us with phrase modeling — the Phrases class in particular.
 For phrase modeling some iterative data transformation needed. Our roadmap for data preparation includes:
-* Segment text of complete reviews into sentences & normalize text.
 * First-order phrase modeling $\rightarrow$ apply first-order phrase model to transform sentences
-* Second-order phrase modeling $\rightarrow$ apply second-order phrase model to transform sentences
-* Apply text normalization and second-order phrase model to text of complete reviews
 ```
-from gensim.models import Phrases
-from gensim.models.word2vec import LineSentence
 unigram_sentences = LineSentence(unigram_sentences_filepath)
-bigram_model_filepath = os.path.join(intermediate_directory, 'bigram_model_all')
 bigram_model = Phrases(unigram_sentences)
 bigram_model.save(bigram_model_filepath)
-bigram_sentences_filepath = os.path.join(intermediate_directory,'bigram_sentences_all.txt')
 with codecs.open(bigram_sentences_filepath, 'w', encoding='utf_8') as f:
     for unigram_sentence in unigram_sentences:
         bigram_sentence = u' '.join(bigram_model[unigram_sentence])
         f.write(bigram_sentence + '\n')
 ```
-
+* Second-order phrase modeling $\rightarrow$ apply second-order phrase model to transform sentences
+* Apply text normalization and second-order phrase model to text of complete reviews
+```
+trigram_model = Phrases(bigram_sentences)
+trigram_model.save(trigram_model_filepath)
+with codecs.open(trigram_sentences_filepath, 'w', encoding='utf_8') as f:
+    for bigram_sentence in bigram_sentences:
+        trigram_sentence = u' '.join(trigram_model[bigram_sentence])
+        f.write(trigram_sentence + '\n')
+```
