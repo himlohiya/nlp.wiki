@@ -102,48 +102,54 @@ review_count += 1
 print u'''Text from {:,} restaurant reviews written to the new txt file.'''.format(review_count)    
 ```
 ### Text processing with spaCy
+Helper functions for text normalization
+* Iterate over reviews in the review_txt_all.txt we created before
+* Segment the reviews into individual sentences
+* Remove punctuation and excess whitespace
+* Lemmatize the text
 ```
-import spacy
-import pandas as pd
-import itertools as it
+def punct_space(token):
+    # eliminate tokens that are pure punctuation or whitespace
+    return token.is_punct or token.is_space
 
-nlp = spacy.load('en')
+def line_review(filename):
+    # read in reviews from the file and un-escape the original line breaks in the text
+    with codecs.open(filename, encoding='utf_8') as f:
+        for review in f:
+            yield review.replace('\\n', '\n')
+            
+def lemmatized_sentence_corpus(filename):
+    # lemmatize the text, and yield sentences
+    for parsed_review in nlp.pipe(line_review(filename),batch_size=10000, n_threads=4):
+        for sent in parsed_review.sents:
+            yield u' '.join([token.lemma_ for token in sent if not punct_space(token)])
 ```
-* Sentence detection and segmentation ?
-* Named entity detection ?
-* Part of speech tagging ?
-* Stemming/Lemmatization and shape analysis ?
-* Relative Frequency of tokens ?
+Loop over the original review text, segmenting the reviews into individual sentences and normalizing the text.
 ```
-with codecs.open(review_txt_filepath, encoding='utf_8') as f:
-    sample_review = list(it.islice(f, 8, 9))[0]
-    sample_review = sample_review.replace('\\n', '\n')
-        
-parsed_review = nlp(sample_review)
-# Sentence segmentation
-for num, sentence in enumerate(parsed_review.sents):
-    print 'Sentence {}:'.format(num + 1)
-    print sentence
-    print ''
-
-# Named Entity detection
-for num, entity in enumerate(parsed_review.ents):
-    print 'Entity {}:'.format(num + 1), entity, '-', entity.label_
-    print ''
-
-# Part of speech tagging
-token_text = [token.orth_ for token in parsed_review]
-token_pos = [token.pos_ for token in parsed_review]
-pd.DataFrame(zip(token_text, token_pos),
-             columns=['token_text', 'part_of_speech'])
-
-# Stemming/Lemmatization and shape analysis
-token_lemma = [token.lemma_ for token in parsed_review]
-token_prob  = [token.prob for token in parsed_review]
-token_shape = [token.shape_ for token in parsed_review]
-pd.DataFrame(zip(token_text, token_prob, token_lemma, token_shape),
-             columns=['token_text', 'token_prob', 'token_lemma', 'token_shape'])
+unigram_sentences_filepath = os.path.join(intermediate_directory,'unigram_sentences_all.txt')
+with codecs.open(unigram_sentences_filepath, 'w', encoding='utf_8') as f:
+    for sentence in lemmatized_sentence_corpus(review_txt_filepath):
+        f.write(sentence + '\n')
 ```
 ### Automatic phrase modeling
 Learning combinations of tokens that together represent meaningful multi-word concepts. 
+We turn to the indispensible gensim library to help us with phrase modeling — the Phrases class in particular.
+For phrase modeling some iterative data transformation needed. Our roadmap for data preparation includes:
+* Segment text of complete reviews into sentences & normalize text.
+* First-order phrase modeling $\rightarrow$ apply first-order phrase model to transform sentences
+* Second-order phrase modeling $\rightarrow$ apply second-order phrase model to transform sentences
+* Apply text normalization and second-order phrase model to text of complete reviews
+```
+from gensim.models import Phrases
+from gensim.models.word2vec import LineSentence
+unigram_sentences = LineSentence(unigram_sentences_filepath)
+bigram_model_filepath = os.path.join(intermediate_directory, 'bigram_model_all')
+bigram_model = Phrases(unigram_sentences)
+bigram_model.save(bigram_model_filepath)
+bigram_sentences_filepath = os.path.join(intermediate_directory,'bigram_sentences_all.txt')
+with codecs.open(bigram_sentences_filepath, 'w', encoding='utf_8') as f:
+    for unigram_sentence in unigram_sentences:
+        bigram_sentence = u' '.join(bigram_model[unigram_sentence])
+        f.write(bigram_sentence + '\n')
+```
 
