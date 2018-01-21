@@ -110,16 +110,17 @@ def line_review(filename):
     # read in reviews from the file and un-escape the original line breaks in the text
     with codecs.open(filename, encoding='utf_8') as f:
         for review in f:
-            yield review.replace('\\n', '\n')
-            
+            yield review.replace('\\n', '\n')            
+```
+Lets Check progress in data set after processing reviews with Spacy
+Loop over the original review text, segmenting the reviews into individual sentences and normalizing the text.
+```
 def lemmatized_sentence_corpus(filename):
     # lemmatize the text, and yield sentences
     for parsed_review in nlp.pipe(line_review(filename),batch_size=10000, n_threads=4):
         for sent in parsed_review.sents:
             yield u' '.join([token.lemma_ for token in sent if not punct_space(token)])
-```
-Loop over the original review text, segmenting the reviews into individual sentences and normalizing the text.
-```
+
 with codecs.open(unigram_sentences_filepath, 'w', encoding='utf_8') as f:
     for sentence in lemmatized_sentence_corpus(review_txt_filepath):
         f.write(sentence + '\n')
