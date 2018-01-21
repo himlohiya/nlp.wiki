@@ -126,9 +126,6 @@ with codecs.open(unigram_sentences_filepath, 'w', encoding='utf_8') as f:
 ```
 ### Automatic phrase modeling
 Learning combinations of tokens that together represent meaningful multi-word concepts. 
-* First-order phrase modeling -> apply first-order phrase model to transform sentences
-* Second-order phrase modeling $\rightarrow$ apply second-order phrase model to transform sentences
-* Apply text normalization and second-order phrase model to text of complete reviews
 Run the complete text of the reviews through a pipeline which does normalization, phrase models and remove stopwords.
 ```
 with codecs.open(trigram_reviews_filepath, 'w', encoding='utf_8') as f:
