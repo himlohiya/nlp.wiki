@@ -26,6 +26,13 @@ import codecs
 import json
 from gensim.models import Phrases
 from gensim.models.word2vec import LineSentence
+
+from gensim.corpora import Dictionary, MmCorpus
+from gensim.models.ldamulticore import LdaMulticore
+import pyLDAvis
+import pyLDAvis.gensim
+import warnings
+import cPickle as pickle
 ```
 ```
 data_directory = os.path.join('..', 'data','yelp_dataset_challenge_academic_dataset')
@@ -147,3 +154,5 @@ with codecs.open(trigram_reviews_filepath, 'w', encoding='utf_8') as f:
         trigram_review = u' '.join(trigram_review)
         f.write(trigram_review + '\n')
 ```
+### Topic modeling with LDA
+Describe and summarize the documents in a corpus according to a set of latent "topics"
