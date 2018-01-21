@@ -49,6 +49,7 @@ trigram_reviews_filepath = os.path.join(intermediate_directory,'trigram_transfor
 trigram_dictionary_filepath = os.path.join(intermediate_directory,'trigram_dict_all.dict')
 trigram_bow_filepath = os.path.join(intermediate_directory,'trigram_bow_corpus_all.mm')
 lda_model_filepath = os.path.join(intermediate_directory, 'lda_model_all')
+LDAvis_data_filepath = os.path.join(intermediate_directory, 'ldavis_prepared')
 ```
 * Read in each business record and convert it to a Python dict
 * Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
@@ -198,4 +199,13 @@ def explore_topic(topic_number, topn=25):
 
     for term, frequency in lda.show_topic(topic_number, topn=25):
         print u'{:20} {:.3f}'.format(term, round(frequency, 3))
+```
+For deeper understanding of the topics - visualize top terms for each topic and how topic, terms related
+
+pyLDAvis includes function to take topic models created with gensim and prepare their data for visualization.
+```
+LDAvis_prepared = pyLDAvis.gensim.prepare(lda, trigram_bow_corpus,trigram_dictionary)
+with open(LDAvis_data_filepath, 'w') as f:
+    pickle.dump(LDAvis_prepared, f)
+pyLDAvis.display(LDAvis_prepared)
 ```
