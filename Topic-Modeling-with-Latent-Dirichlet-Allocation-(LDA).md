@@ -22,3 +22,24 @@ LDA is fully unsupervised.
 The topics are "discovered" automatically from the data by trying to maximize the likelihood of observing the documents in your corpus. 
 
 Gensim offers a high-performance parallelized implementation of LDA with its LdaMulticore class.
+```
+from gensim.corpora import Dictionary, MmCorpus
+from gensim.models.ldamulticore import LdaMulticore
+import pyLDAvis
+import pyLDAvis.gensim
+import warnings
+import cPickle as pickle
+```
+```
+trigram_reviews = LineSentence(trigram_reviews_filepath)
+
+# learn the dictionary by iterating over all of the reviews
+trigram_dictionary = Dictionary(trigram_reviews)
+    
+# filter tokens that are very rare or too common from
+# the dictionary (filter_extremes) and reassign integer ids (compactify)
+trigram_dictionary.filter_extremes(no_below=10, no_above=0.4)
+trigram_dictionary.compactify()
+
+trigram_dictionary.save(trigram_dictionary_filepath)
+```
