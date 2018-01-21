@@ -190,7 +190,7 @@ with warnings.catch_warnings():
     lda = LdaMulticore(trigram_bow_corpus,num_topics=50,id2word=trigram_dictionary,workers=3)
     lda.save(lda_model_filepath)
 ```
-Inspect topics tokens to try to understand the patterns the model has discovered in the data.
+Inspect topics tokens to understand the patterns the model has discovered in the data.
 ```
 def explore_topic(topic_number, topn=25):
     # On topic number and print out a formatted list of the top terms    
