@@ -209,10 +209,57 @@ with open(LDAvis_data_filepath, 'w') as f:
     pickle.dump(LDAvis_prepared, f)
 pyLDAvis.display(LDAvis_prepared)
 ```
-# Analyzing our LDA model
+### Analyzing our LDA model
 Working with domains, topic modeling can help to get such high-level patterns which may be much less obvious.
 * 50 direct topics the model has learned
 * Restaurant reviewers talk about two main things in their reviews, in general:
 1. the food, and 
 2. their overall restaurant experience. 
 
+Beyond data exploration, one of the key uses for an LDA model is providing a compact, quantitative description of natural language text.
+
+To use an LDA model to generate a vector representation of new text, you'll need to apply any text preprocessing steps you used on the model's training corpus to the new text, too.
+
+The lda_description(...) function will perform all these steps for us, including printing the resulting topical description of the input text.
+```
+def get_sample_review(review_number):
+    return list(it.islice(line_review(review_txt_filepath),review_number, review_number+1))[0]
+```
+Text of a new review : 
+1. parse it with spaCy,
+2. apply text pre-proccessing steps, 
+3. create a bag-of-words representation 
+4. create an LDA representation, and
+5. print a sorted list of the top topics in the LDA representation    
+```
+def lda_description(review_text, min_topic_freq=0.05):
+    
+    # parse the review text with spaCy
+    parsed_review = nlp(review_text)
+    
+    # lemmatize the text and remove punctuation and whitespace
+    unigram_review = [token.lemma_ for token in parsed_review if not punct_space(token)]
+    
+    # apply the first-order and secord-order phrase models
+    bigram_review = bigram_model[unigram_review]
+    trigram_review = trigram_model[bigram_review]
+    
+    # remove any remaining stopwords
+    trigram_review = [term for term in trigram_review if not term in spacy.en.STOPWORDS]
+    
+    # create a bag-of-words representation
+    review_bow = trigram_dictionary.doc2bow(trigram_review)
+    
+    # create an LDA representation
+    review_lda = lda[review_bow]
+    
+    # sort with the most highly related topics first
+    review_lda = sorted(review_lda, key=lambda (topic_number, freq): -freq)
+    
+    for topic_number, freq in review_lda:
+        if freq < min_topic_freq:
+            break
+            
+        # print the most highly related topic names and frequencies
+        print '{:25} {}'.format(topic_names[topic_number],round(freq, 3))
+```
