@@ -46,6 +46,9 @@ bigram_sentences_filepath = os.path.join(intermediate_directory,'bigram_sentence
 trigram_model_filepath = os.path.join(intermediate_directory,'trigram_model_all')
 trigram_sentences_filepath = os.path.join(intermediate_directory,'trigram_sentences_all.txt')
 trigram_reviews_filepath = os.path.join(intermediate_directory,'trigram_transformed_reviews_all.txt')
+trigram_dictionary_filepath = os.path.join(intermediate_directory,'trigram_dict_all.dict')
+trigram_bow_filepath = os.path.join(intermediate_directory,'trigram_bow_corpus_all.mm')
+lda_model_filepath = os.path.join(intermediate_directory, 'lda_model_all')
 ```
 * Read in each business record and convert it to a Python dict
 * Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
@@ -156,3 +159,43 @@ with codecs.open(trigram_reviews_filepath, 'w', encoding='utf_8') as f:
 ```
 ### Topic modeling with LDA
 Describe and summarize the documents in a corpus according to a set of latent "topics"
+```
+trigram_reviews = LineSentence(trigram_reviews_filepath)
+
+# learn the dictionary by iterating over all of the reviews
+trigram_dictionary = Dictionary(trigram_reviews)
+    
+# filter tokens that are very rare or too common from
+# the dictionary (filter_extremes) and reassign integer ids (compactify)
+trigram_dictionary.filter_extremes(no_below=10, no_above=0.4)
+trigram_dictionary.compactify()
+
+trigram_dictionary.save(trigram_dictionary_filepath)
+```
+Generate bag-of-words(bow) representations for all reviews and save them as a matrix.
+```
+def trigram_bow_generator(filepath):
+    # yield a bag-of-words representation
+    for review in LineSentence(filepath):
+        yield trigram_dictionary.doc2bow(review)
+```
+With the bag-of-words corpus, learn our topic model from the reviews.
+```
+MmCorpus.serialize(trigram_bow_filepath,trigram_bow_generator(trigram_reviews_filepath))
+with warnings.catch_warnings():
+    warnings.simplefilter('ignore')
+        
+    # workers => sets the parallelism, and should be
+    # set to your number of physical cores minus one
+    lda = LdaMulticore(trigram_bow_corpus,num_topics=50,id2word=trigram_dictionary,workers=3)
+    lda.save(lda_model_filepath)
+```
+Inspect topics tokens to try to understand the patterns the model has discovered in the data.
+```
+def explore_topic(topic_number, topn=25):
+    # On topic number and print out a formatted list of the top terms    
+    print u'{:20} {}'.format(u'term', u'frequency') + u'\n'
+
+    for term, frequency in lda.show_topic(topic_number, topn=25):
+        print u'{:20} {:.3f}'.format(term, round(frequency, 3))
+```
