@@ -209,3 +209,9 @@ with open(LDAvis_data_filepath, 'w') as f:
     pickle.dump(LDAvis_prepared, f)
 pyLDAvis.display(LDAvis_prepared)
 ```
+Analyzing our LDA model
+* 50 direct topics the model has learned
+* Restaurant reviewers talk about two main things in their reviews, in general: 
+1. the food, and 
+2. their overall restaurant experience. 
+Working with domains, topic modeling can help to get such high-level patterns which may be much less obvious.
