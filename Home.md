@@ -263,3 +263,10 @@ def lda_description(review_text, min_topic_freq=0.05):
         # print the most highly related topic names and frequencies
         print '{:25} {}'.format(topic_names[topic_number],round(freq, 3))
 ```
+Lets check new analysis
+```
+sample_review = get_sample_review(50)
+lda_description(sample_review)
+```
+
+### Word Vector Embedding with Word2Vec
