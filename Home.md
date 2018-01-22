@@ -58,7 +58,7 @@ LDAvis_data_filepath = os.path.join(intermediate_directory, 'ldavis_prepared')
 word2vec_filepath = os.path.join(intermediate_directory, 'word2vec_model_all')
 ```
 * Read in each business record and convert it to a Python dict
-* Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
+* Filter out business records that aren't about restaurants (not in "Restaurant" category)
 * Create a frozenset of the business IDs for restaurants, which we'll use in the next step
 ```
 restaurant_ids = set()
