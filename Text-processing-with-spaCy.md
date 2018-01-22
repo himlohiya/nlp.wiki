@@ -46,8 +46,8 @@ def punct_space(token):
 def parse_line(filename):
     # read line from the file and un-escape the original line breaks in the text
     with codecs.open(filename, encoding='utf_8') as f:
-        for textLine in f:
-            yield textLine.replace('\\n', '\n')            
+        for text_line in f:
+            yield text_line.replace('\\n', '\n')            
 
 def lemmatized_sentence_corpus(filename):
     # lemmatize the text, and yield sentences
