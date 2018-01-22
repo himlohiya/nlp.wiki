@@ -143,6 +143,27 @@ with codecs.open(unigram_sentences_filepath, 'w', encoding='utf_8') as f:
 ```
 ### Automatic phrase modeling
 Learning combinations of tokens that together represent meaningful multi-word concepts. 
+
+Apply first-order phrase model to transform sentences
+```
+unigram_sentences = LineSentence(unigram_sentences_filepath)
+bigram_model = Phrases(unigram_sentences)
+bigram_model.save(bigram_model_filepath)
+with codecs.open(bigram_sentences_filepath, 'w', encoding='utf_8') as f:
+    for unigram_sentence in unigram_sentences:
+        bigram_sentence = u' '.join(bigram_model[unigram_sentence])
+        f.write(bigram_sentence + '\n')
+```
+Apply second-order phrase model to transform sentences
+```
+bigram_sentences = LineSentence(bigram_sentences_filepath)
+trigram_model = Phrases(bigram_sentences)
+trigram_model.save(trigram_model_filepath)
+with codecs.open(trigram_sentences_filepath, 'w', encoding='utf_8') as f:
+    for bigram_sentence in bigram_sentences:
+        trigram_sentence = u' '.join(trigram_model[bigram_sentence])
+        f.write(trigram_sentence + '\n')
+```
 Run the complete text of the reviews through a pipeline which does normalization, phrase models and remove stopwords.
 ```
 with codecs.open(trigram_reviews_filepath, 'w', encoding='utf_8') as f:
