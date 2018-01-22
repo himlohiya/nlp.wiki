@@ -1,4 +1,3 @@
-# Text processing with spaCy
 ```
 import spacy
 import pandas as pd
