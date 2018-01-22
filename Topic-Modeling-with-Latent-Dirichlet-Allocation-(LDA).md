@@ -15,7 +15,7 @@ LDA injects a third layer into this conceptual model.
 * Topics are represented as a mixture of the individual tokens in the vocabulary. 
 * The number of topics is a model hyperparameter selected by the practitioner. 
 
-LDA makes a prior assumption that the (document, topic) and (topic, token) mixtures follow Dirichlet probability distributions. This assumption encourages documents to consist mostly of a handful of topics, and topics to consist mostly of a modest set of the tokens.
+LDA makes a prior assumption that the (document, topic) and (topic, token) mixtures follow Dirichlet probability distributions.
 ![](https://camo.githubusercontent.com/c9c0a5734a0327838cb98052f4197d2f195b28f2/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f736b69706772616d2d696d616765732f4c44412e706e67)
 
 LDA is fully unsupervised. 
