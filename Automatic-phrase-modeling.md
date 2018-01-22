@@ -13,10 +13,12 @@ For phrase modeling some iterative data transformation needed. Our roadmap for d
 * Apply second-order phrase model to transform sentences
 #### Apply first-order phrase model to transform sentences
 ```
+unigram_sentences_filepath="text.txt"
+
 bigram_model_filepath = "bigram_model"
 bigram_sentences_filepath = "bigram_sentences.txt"
 
-unigram_sentences = LineSentence(text.txt)
+unigram_sentences = LineSentence(unigram_sentences_filepath)
 bigram_model = Phrases(unigram_sentences)
 bigram_model.save(bigram_model_filepath)
 with codecs.open(bigram_sentences_filepath, 'w', encoding='utf_8') as f:
