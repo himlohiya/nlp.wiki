@@ -11,8 +11,7 @@ For phrase modeling some iterative data transformation needed. Our roadmap for d
 * Segment text of complete reviews into sentences & normalize text
 * Apply first-order phrase model to transform sentences
 * Apply second-order phrase model to transform sentences
-* Apply text normalization and second-order phrase model to text of complete reviews
-### Apply first-order phrase model to transform sentences
+#### Apply first-order phrase model to transform sentences
 ```
 bigram_model_filepath = "bigram_model"
 bigram_sentences_filepath = "bigram_sentences.txt"
@@ -25,7 +24,7 @@ with codecs.open(bigram_sentences_filepath, 'w', encoding='utf_8') as f:
         bigram_sentence = u' '.join(bigram_model[unigram_sentence])
         f.write(bigram_sentence + '\n')
 ```
-* Apply second-order phrase model to transform sentences
+#### Apply second-order phrase model to transform sentences
 ```
 trigram_model_filepath = "trigram_model"
 trigram_sentences_filepath = "trigram_sentences.txt"
