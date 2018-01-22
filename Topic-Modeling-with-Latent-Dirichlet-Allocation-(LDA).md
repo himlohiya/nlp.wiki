@@ -43,3 +43,6 @@ trigram_dictionary.compactify()
 
 trigram_dictionary.save(trigram_dictionary_filepath)
 ```
+LDA uses bag-of-words model. In the bag-of-words model, a document is represented by the counts of distinct terms that occur within it. Additional information, such as word order, is discarded.
+
+
