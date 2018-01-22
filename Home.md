@@ -270,7 +270,7 @@ Lets check new analysis
 sample_review = get_sample_review(50)
 lda_description(sample_review)
 ```
-### Word Vector Embedding with Word2Vec
+### Word vector models with word2vec
 Train word2vec model using the normalized sentences with our phrase models applied. 
 
 We'll use 100-dimensional vectors, and set up our training process to run for twelve epochs.
@@ -319,7 +319,7 @@ get_related_terms(u'burger_king')
 get_related_terms(u'pasta', topn=20)
 ```
 
-### Word algebra!
+#### Word algebra!
 ```
 def word_algebra(add=[], subtract=[], topn=1):
     # the vectors associated with the words add= and subtract=, topn most similar terms to the combined vector
