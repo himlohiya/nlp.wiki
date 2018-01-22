@@ -205,6 +205,7 @@ def trigram_bow_generator(filepath):
     # yield a bag-of-words representation
     for review in LineSentence(filepath):
         yield trigram_dictionary.doc2bow(review)
+
 MmCorpus.serialize(trigram_bow_filepath,trigram_bow_generator(trigram_reviews_filepath))
 ```
 With the bag-of-words corpus, learn our topic model from the reviews.
@@ -215,7 +216,7 @@ with warnings.catch_warnings():
     # workers => sets the parallelism, and should be
     # set to your number of physical cores minus one
     lda = LdaMulticore(trigram_bow_corpus,num_topics=50,id2word=trigram_dictionary,workers=3)
-    lda.save(lda_model_filepath)
+lda.save(lda_model_filepath)
 ```
 Inspect topics tokens to understand the patterns the model has discovered in the data.
 ```
