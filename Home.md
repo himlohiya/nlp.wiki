@@ -1,10 +1,14 @@
-ref : https://github.com/skipgram/modern-nlp-in-python/blob/master/executable/Modern_NLP_in_Python.ipynb
+ref : 
 
-# Modern NLP in Python
+https://github.com/skipgram/modern-nlp-in-python/blob/master/executable/Modern_NLP_in_Python.ipynb
 
-# - Or -
+https://www.youtube.com/watch?v=6zm9NC9uRkk
 
-# What you can learn about food by analyzing a million Yelp reviews
+### Modern NLP in Python
+
+### - Or -
+
+### What you can learn about food by analyzing a million Yelp reviews
 
 This tutorial features an end-to-end data science & natural language processing pipeline, starting with raw data and running through preparing, modeling, visualizing, and analyzing the data. We'll touch on the following points:
 
@@ -202,6 +206,7 @@ def explore_topic(topic_number, topn=25):
     for term, frequency in lda.show_topic(topic_number, topn=25):
         print u'{:20} {:.3f}'.format(term, round(frequency, 3))
 ```
+### Visualizing topic models with pyLDAvis
 For deeper understanding of the topics - visualize top terms for each topic and how topic, terms related
 
 pyLDAvis includes function to take topic models created with gensim and prepare their data for visualization.
@@ -335,7 +340,7 @@ word_algebra(add=[u'taco', u'chinese'], subtract=[u'mexican'])
 word_algebra(add=[u'bun', u'mexican'], subtract=[u'american'])
 word_algebra(add=[u'coffee', u'snack'], subtract=[u'drink'])
 ```
-### Word Vector Visualization with t-SNE
+### Visualizing word2vec with t-SNE
 Dimensionality reduction technique to assist with visualizing high-dimensional datasets.
 ```
 from sklearn.manifold import TSNE
