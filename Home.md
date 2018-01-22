@@ -271,7 +271,8 @@ sample_review = get_sample_review(50)
 lda_description(sample_review)
 ```
 ### Word Vector Embedding with Word2Vec
-We'll train our word2vec model using the normalized sentences with our phrase models applied. 
+Train word2vec model using the normalized sentences with our phrase models applied. 
+
 We'll use 100-dimensional vectors, and set up our training process to run for twelve epochs.
 ```
 trigram_sentences = LineSentence(trigram_sentences_filepath)
