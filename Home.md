@@ -129,8 +129,7 @@ def line_review(filename):
         for review in f:
             yield review.replace('\\n', '\n')            
 ```
-Lets Check progress in data set after processing reviews with Spacy
-Loop over the original review text, segmenting the reviews into individual sentences and normalizing the text.
+Lets Check data set after processing reviews with Spacy
 ```
 def lemmatized_sentence_corpus(filename):
     # lemmatize the text, and yield sentences
