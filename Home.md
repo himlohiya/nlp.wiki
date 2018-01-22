@@ -33,6 +33,7 @@ import pyLDAvis
 import pyLDAvis.gensim
 import warnings
 import cPickle as pickle
+from gensim.models import Word2Vec
 ```
 ```
 data_directory = os.path.join('..', 'data','yelp_dataset_challenge_academic_dataset')
@@ -50,6 +51,7 @@ trigram_dictionary_filepath = os.path.join(intermediate_directory,'trigram_dict_
 trigram_bow_filepath = os.path.join(intermediate_directory,'trigram_bow_corpus_all.mm')
 lda_model_filepath = os.path.join(intermediate_directory, 'lda_model_all')
 LDAvis_data_filepath = os.path.join(intermediate_directory, 'ldavis_prepared')
+word2vec_filepath = os.path.join(intermediate_directory, 'word2vec_model_all')
 ```
 * Read in each business record and convert it to a Python dict
 * Filter out business records that aren't about restaurants (i.e., not in the "Restaurant" category)
@@ -268,5 +270,9 @@ Lets check new analysis
 sample_review = get_sample_review(50)
 lda_description(sample_review)
 ```
-
 ### Word Vector Embedding with Word2Vec
+We'll train our word2vec model using the normalized sentences with our phrase models applied. 
+We'll use 100-dimensional vectors, and set up our training process to run for twelve epochs.
+```
+trigram_sentences = LineSentence(trigram_sentences_filepath)
+```
