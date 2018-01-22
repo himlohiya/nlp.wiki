@@ -23,7 +23,7 @@ This tutorial features an end-to-end data science & natural language processing 
 ### A tour of the dataset
 
 #### The Yelp Dataset
-The [Yelp Dataset](https://www.yelp.com/dataset_challenge/) is a dataset published by the business review service Yelp for academic research and educational purposes.
+The [Yelp Dataset](https://www.yelp.com/dataset_challenge/) is a dataset published by the business review service Yelp.
 ```
 import os
 import codecs
