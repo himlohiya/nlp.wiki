@@ -276,4 +276,63 @@ Train word2vec model using the normalized sentences with our phrase models appli
 We'll use 100-dimensional vectors, and set up our training process to run for twelve epochs.
 ```
 trigram_sentences = LineSentence(trigram_sentences_filepath)
+# initiate the model and perform the first epoch of training
+food2vec = Word2Vec(trigram_sentences, size=100, window=5,min_count=20, sg=1, workers=4)
+food2vec.save(word2vec_filepath)
+
+# perform another 11 epochs of training
+for i in range(1,12):
+    food2vec.train(trigram_sentences)
+    food2vec.save(word2vec_filepath)
+
+# load the finished model from disk
+food2vec = Word2Vec.load(word2vec_filepath)
+food2vec.init_sims()
+
+print u'{} training epochs so far.'.format(food2vec.train_count)
 ```
+Let's take a peek at the word vectors our model has learned.
+```
+# build a list of the terms, integer indices,
+# and term counts from the food2vec model vocabulary
+ordered_vocab = [(term, voc.index, voc.count) for term, voc in food2vec.vocab.iteritems()]
+
+# sort by the term counts, so the most common terms appear first
+ordered_vocab = sorted(ordered_vocab, key=lambda (term, index, count): -count)
+
+# unzip the terms, integer indices, and counts into separate lists
+ordered_terms, term_indices, term_counts = zip(*ordered_vocab)
+
+# create a DataFrame with the food2vec vectors as data,
+# and the terms as row labels
+word_vectors = pd.DataFrame(food2vec.syn0norm[term_indices, :],index=ordered_terms)
+
+word_vectors
+```
+The first thing we can use them for is to simply look up related words and phrases for a given term of interest.
+```
+def get_related_terms(token, topn=10):
+    # look up the topn most similar terms to token
+    for word, similarity in food2vec.most_similar(positive=[token], topn=topn):
+        print u'{:20} {}'.format(word, round(similarity, 3))
+get_related_terms(u'burger_king')
+get_related_terms(u'pasta', topn=20)
+```
+
+### Word algebra!
+```
+def word_algebra(add=[], subtract=[], topn=1):
+    # the vectors associated with the words add= and subtract=, topn most similar terms to the combined vector
+    answers = food2vec.most_similar(positive=add, negative=subtract, topn=topn)
+    
+    for term, similarity in answers:
+        print term
+
+# Examples
+word_algebra(add=[u'breakfast', u'lunch'])
+word_algebra(add=[u'lunch', u'night'], subtract=[u'day'])
+word_algebra(add=[u'taco', u'chinese'], subtract=[u'mexican'])
+word_algebra(add=[u'bun', u'mexican'], subtract=[u'american'])
+word_algebra(add=[u'coffee', u'snack'], subtract=[u'drink'])
+```
+### Word Vector Visualization with t-SNE
