@@ -9,8 +9,8 @@ from gensim.models.word2vec import LineSentence
 ```
 For phrase modeling some iterative data transformation needed. Our roadmap for data preparation includes:
 * Segment text of complete reviews into sentences & normalize text
-* First-order phrase modeling -> apply first-order phrase model to transform sentences
-* Second-order phrase modeling -> apply second-order phrase model to transform sentences
+* Apply first-order phrase model to transform sentences
+* Apply second-order phrase model to transform sentences
 * Apply text normalization and second-order phrase model to text of complete reviews
 ### First-order phrase modeling -> apply first-order phrase model to transform sentences
 ```
