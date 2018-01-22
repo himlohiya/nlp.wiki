@@ -205,10 +205,10 @@ def trigram_bow_generator(filepath):
     # yield a bag-of-words representation
     for review in LineSentence(filepath):
         yield trigram_dictionary.doc2bow(review)
+MmCorpus.serialize(trigram_bow_filepath,trigram_bow_generator(trigram_reviews_filepath))
 ```
 With the bag-of-words corpus, learn our topic model from the reviews.
 ```
-MmCorpus.serialize(trigram_bow_filepath,trigram_bow_generator(trigram_reviews_filepath))
 with warnings.catch_warnings():
     warnings.simplefilter('ignore')
         
