@@ -1,10 +1,18 @@
 Learning combinations of tokens that together represent meaningful multi-word concepts. 
 
-We turn to the indispensible gensim library to help us with phrase modeling — the Phrases class in particular. 
+When model encounters two tokens in new text that identifies as a phrase, it will merge the two into a single new token.
 
+Gensim library to help us with phrase modeling — the Phrases class in particular. 
+```
+from gensim.models import Phrases
+from gensim.models.word2vec import LineSentence
+```
 For phrase modeling some iterative data transformation needed. Our roadmap for data preparation includes:
-
-* First-order phrase modeling -> apply first-order phrase model to transform sentences
+* Segment text of complete reviews into sentences & normalize text
+* First-order phrase modeling $\rightarrow$ apply first-order phrase model to transform sentences
+* Second-order phrase modeling $\rightarrow$ apply second-order phrase model to transform sentences
+* Apply text normalization and second-order phrase model to text of complete reviews
+### First-order phrase modeling -> apply first-order phrase model to transform sentences
 ```
 unigram_sentences = LineSentence(unigram_sentences_filepath)
 bigram_model = Phrases(unigram_sentences)
