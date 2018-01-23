@@ -69,10 +69,62 @@ corpus = [dictionary.doc2bow(text) for text in texts]
 ### Topic Modeling - 
 
 ##### LSI (Latent Semantic Indeixing)
-Information retreival method which works by decomposing the original matrix of words to maintain key topics.
+Works by decomposing the original matrix of words to maintain key topics.
 
 Gensim's implementation uses an SVD.
 ```
 lsimodel = LsiModel(corpus=corpus, num_topics=10, id2word=dictionary)
 lsimodel.show_topics(num_topics=5)  # Showing only the top 5 topics
+```
+##### HDP (Hierarchical Dirichlet process)
+Unsupervised topic model which figures out the number of topics on it's own.
+```
+hdpmodel = HdpModel(corpus=corpus, id2word=dictionary)
+hdpmodel.show_topics()
+```
+##### LDA (Latent Dirichlet Allocation)
+```
+ldamodel = LdaModel(corpus=corpus, num_topics=10, id2word=dictionary)
+ldamodel.show_topics()
+``` 
+
+### Visualizing topic models with pyLDAvis
+```
+pyLDAvis.enable_notebook()
+pyLDAvis.gensim.prepare(ldamodel, corpus, dictionary)
+```
+### Topic Coherence
+Topic Coherence is a new gensim functionality where we can identify which topic model is 'better'.
+```
+lsitopics = [[word for word, prob in topic] for topicid, topic in lsimodel.show_topics(formatted=False)]
+
+hdptopics = [[word for word, prob in topic] for topicid, topic in hdpmodel.show_topics(formatted=False)]
+
+ldatopics = [[word for word, prob in topic] for topicid, topic in ldamodel.show_topics(formatted=False)]
+```
+```
+lsi_coherence = CoherenceModel(topics=lsitopics[:10], texts=texts, dictionary=dictionary, window_size=10).get_coherence()
+
+hdp_coherence = CoherenceModel(topics=hdptopics[:10], texts=texts, dictionary=dictionary, window_size=10).get_coherence()
+
+lda_coherence = CoherenceModel(topics=ldatopics, texts=texts, dictionary=dictionary, window_size=10).get_coherence()
+```
+```
+def evaluate_bar_graph(coherences, indices):
+    """
+    Function to plot bar graph.
+    
+    coherences: list of coherence values
+    indices: Indices to be used to mark bars. Length of this and coherences should be equal.
+    """
+    assert len(coherences) == len(indices)
+    n = len(coherences)
+    x = np.arange(n)
+    plt.bar(x, coherences, width=0.2, tick_label=indices, align='center')
+    plt.xlabel('Models')
+    plt.ylabel('Coherence Value')
+```
+```
+evaluate_bar_graph([lsi_coherence, hdp_coherence, lda_coherence],
+                   ['LSI', 'HDP', 'LDA'])
 ```
