@@ -55,3 +55,10 @@ for w in doc:
         texts.append(article)
         article = []
 ```
+Creating a bigram model and modifying our corpus accordingly.
+```
+bigram = gensim.models.Phrases(texts)
+texts = [bigram[line] for line in texts]
+dictionary = Dictionary(texts)
+corpus = [dictionary.doc2bow(text) for text in texts]
+```
