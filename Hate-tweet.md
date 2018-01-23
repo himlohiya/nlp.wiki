@@ -1,3 +1,5 @@
+Ref : https://github.com/sebastiandziadzio/hate-tweet
+
 Detecting hate speech in tweets using bag-of-trick models and bi-LSTM networks.
 
 ### A tour of the dataset
