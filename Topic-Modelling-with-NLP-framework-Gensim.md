@@ -30,7 +30,7 @@ warnings.filterwarnings('ignore')  # Let's not pay heed to them right now
 ### A tour of the dataset
 Lee corpus which is a shortened version of the [Lee Background Corpus](http://www.socsci.uci.edu/~mdlee/lee_pincombe_welsh_document.PDF).
 
-### Pre-processing data!
+### Data cleaning and Setting up of corpus.
 ```
 from spacy.en import English
 nlp = spacy.load("en")
@@ -65,3 +65,9 @@ Bag of Words
 dictionary = Dictionary(texts)
 corpus = [dictionary.doc2bow(text) for text in texts]
 ```
+
+### Topic Modeling - LSI (Latent Semantic Indeixing)
+Information retreival method which works by decomposing the original matrix of words to maintain key topics.
+
+Gensim's implementation uses an SVD.
+
