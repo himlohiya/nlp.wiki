@@ -33,6 +33,13 @@ token_shape = [token.shape_ for token in parsed_text]
 pd.DataFrame(zip(token_text, token_prob, token_lemma, token_shape),
              columns=['token_text', 'token_prob', 'token_lemma', 'token_shape'])
 ```
+let's add some stopwords.
+```
+my_stop_words = [u'say', u'\'s', u'Mr', u'be', u'said', u'says', u'saying']
+for stopword in my_stop_words:
+    lexeme = nlp.vocab[stopword]
+    lexeme.is_stop = True
+```
 ### Helper functions for text normalization
 * Iterate over line in the text.txt
 * Segment the text into individual sentences
