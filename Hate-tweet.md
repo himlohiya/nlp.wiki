@@ -48,3 +48,23 @@ train, test = split(df)
 train.to_csv('data/tweets_train', sep='\t', index=False, header=False)
 test.to_csv('data/tweets_test', sep='\t', index=False, header=False)
 ```
+### Training the bag-of-tricks model
+```
+pip install cython
+pip install fasttext
+```
+Train the fastText model: create a file classifier.bin in the bin/ directory.
+```
+import fasttext
+import os
+
+os.makedirs('bin', exist_ok=True)
+classifier = fasttext.supervised('data/tweets_train', 'bin/classifier')
+```
+Check Models Results
+```
+result = classifier.test('data/tweets_test')
+print('Precision: {}'.format(result.precision))
+print('Recall: {}'.format(result.recall))
+print('Number of examples: {}'.format(result.nexamples))
+```
