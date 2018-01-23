@@ -66,8 +66,13 @@ dictionary = Dictionary(texts)
 corpus = [dictionary.doc2bow(text) for text in texts]
 ```
 
-### Topic Modeling - LSI (Latent Semantic Indeixing)
+### Topic Modeling - 
+
+##### LSI (Latent Semantic Indeixing)
 Information retreival method which works by decomposing the original matrix of words to maintain key topics.
 
 Gensim's implementation uses an SVD.
-
+```
+lsimodel = LsiModel(corpus=corpus, num_topics=10, id2word=dictionary)
+lsimodel.show_topics(num_topics=5)  # Showing only the top 5 topics
+```
