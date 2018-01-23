@@ -1,4 +1,13 @@
 Detecting hate speech in tweets using bag-of-trick models and bi-LSTM networks.
+
+Getting the dataset
+First, you need to download and configure the data.world package (you can get an API key [here](https://data.world/))
+```
+pip install datadotworld
+dw configure
+```
+fetch the dataset provided by [Davidson et al. (2017)](https://github.com/t-davidson/hate-speech-and-offensive-language):
+
 ```
 import datadotworld as dw
 import numpy as np
