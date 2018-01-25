@@ -2,7 +2,7 @@ ref : https://github.com/cytora/clickbait-workshop/blob/master/tutorial.ipynb
 
 https://www.youtube.com/watch?v=NfaHA17CxrI
 
-Build a classifier to detect clickbait from the article text and eventually roll out the classifier into an app.
+Classifier to detect clickbait from the article text and eventually roll out the classifier into an app.
 
 load in the data and get a broad overview of the data.
 
