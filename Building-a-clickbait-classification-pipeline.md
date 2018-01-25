@@ -1,0 +1,49 @@
+ref : https://github.com/cytora/clickbait-workshop/blob/master/tutorial.ipynb
+
+https://www.youtube.com/watch?v=NfaHA17CxrI
+
+Build a classifier to detect clickbait from the article text and eventually roll out the classifier into an app.
+
+load in the data and get a broad overview of the data.
+
+```
+import pandas as pd
+%matplotlib inline
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.svm import LinearSVC
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import train_test_split
+
+vectorizer = CountVectorizer()
+svc = LinearSVC()
+
+df = pd.read_csv('./data/training_data.csv')
+```
+We'll create a pipeline with two steps:
+* Transform textual data to a bag of words vector
+* Predict label from the bag of words vector
+```
+steps = (
+    ('vectorizer', CountVectorizer()),
+    ('classifier', LinearSVC())
+)
+pipeline = Pipeline(steps)
+```
+Scikit-learn's train and test split shuffles our data and splits it into two sets.
+```
+training, testing = train_test_split(
+    df,                # The dataset we want to split
+    train_size=0.7,    # The proportional size of our training set
+    stratify=df.label, # The labels are used for stratification
+    random_state=400   # Use the same random state for reproducibility
+)
+```
+Now we're ready to train!
+```
+pipeline = pipeline.fit(training.title, training.label)
+```
+Example
+```
+pipeline.predict(["10 things you need to do..."])
+```
+### Introspect our model
