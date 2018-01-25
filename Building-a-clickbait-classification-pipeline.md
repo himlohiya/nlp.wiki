@@ -14,6 +14,7 @@ from utils.plotting import print_top_features
 from sklearn.model_selection import cross_val_predict
 from utils.plotting import pipeline_performance
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import GridSearchCV
 
 vectorizer = CountVectorizer()
 svc = LinearSVC()
@@ -96,4 +97,11 @@ gs = GridSearchCV(pipeline, gs_params, n_jobs=-1)
 gs.fit(training.full_content, training.label)
 print(gs.best_params_)
 print(gs.best_score_)
+```
+### Testing generality
+Check performance on data that we have never seen before?
+```
+pipeline = gs.best_estimator_
+predicted_labels = pipeline.predict(testing.full_content)
+pipeline_performance(testing.label, predicted_labels)
 ```
