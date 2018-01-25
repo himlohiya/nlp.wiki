@@ -10,6 +10,9 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.pipeline import Pipeline
 from sklearn.model_selection import train_test_split
+from utils.plotting import print_top_features
+from sklearn.model_selection import cross_val_predict
+from utils.plotting import pipeline_performance
 
 vectorizer = CountVectorizer()
 svc = LinearSVC()
@@ -47,5 +50,16 @@ pipeline.predict(["10 things you need to do..."])
 ```
 ### Introspect our model
 ```
-
+print_top_features(pipeline, n_features=10)
 ```
+### Evaluating our model
+```
+predicted_labels = cross_val_predict(pipeline, training.title, training.label)
+pipeline_performance(training.label, predicted_labels)
+```
+Inspect those samples that we got wrong.
+```
+training[training.label != predicted_labels]
+```
+
+### Improving the model
