@@ -105,3 +105,10 @@ pipeline = gs.best_estimator_
 predicted_labels = pipeline.predict(testing.full_content)
 pipeline_performance(testing.label, predicted_labels)
 ```
+### Save our classifier using the pickle tool
+```
+filename = 'classifiers/clickbait_svc_v1'
+import pickle
+with open(filename, 'wb') as f:
+    pickle.dump(pipeline, f)
+```
