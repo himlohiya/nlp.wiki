@@ -13,6 +13,7 @@ from sklearn.model_selection import train_test_split
 from utils.plotting import print_top_features
 from sklearn.model_selection import cross_val_predict
 from utils.plotting import pipeline_performance
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 vectorizer = CountVectorizer()
 svc = LinearSVC()
@@ -20,6 +21,7 @@ svc = LinearSVC()
 Load in the data and get a broad overview of the data.
 ```
 df = pd.read_csv('./data/training_data.csv')
+df['full_content'] = df.description + ' ' + df.title
 ```
 We'll create a pipeline with two steps:
 * Transform textual data to a bag of words vector
@@ -63,3 +65,19 @@ training[training.label != predicted_labels]
 ```
 
 ### Improving the model
+Use title and descritption
+```
+predicted_labels = cross_val_predict(pipeline, training.full_content, training.label)
+pipeline_performance(training.label, predicted_labels)
+```
+TfidfVectorizer Transformer
+```
+steps = (
+    ('vectorizer', TfidfVectorizer()),
+    ('classifier', LinearSVC())
+)
+pipeline = Pipeline(steps)
+
+predicted_labels = cross_val_predict(pipeline, training.full_content, training.label)
+pipeline_performance(training.label, predicted_labels)
+```
