@@ -3,9 +3,6 @@ ref : https://github.com/cytora/clickbait-workshop/blob/master/tutorial.ipynb
 https://www.youtube.com/watch?v=NfaHA17CxrI
 
 Classifier to detect clickbait from the article text and roll out the classifier into an app.
-
-load in the data and get a broad overview of the data.
-
 ```
 import pandas as pd
 %matplotlib inline
@@ -16,7 +13,9 @@ from sklearn.model_selection import train_test_split
 
 vectorizer = CountVectorizer()
 svc = LinearSVC()
-
+```
+Load in the data and get a broad overview of the data.
+```
 df = pd.read_csv('./data/training_data.csv')
 ```
 We'll create a pipeline with two steps:
