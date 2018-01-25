@@ -112,3 +112,19 @@ import pickle
 with open(filename, 'wb') as f:
     pickle.dump(pipeline, f)
 ```
+### Load our pre-trained classifier
+```
+import pickle
+CLASSIFIER_PATH = './classifiers/clickbait_svc_v1'
+with open(CLASSIFIER_PATH, 'rb') as f:
+    classifier = pickle.load(f)
+```
+combined text field and handle any missing values (NaN values are replaced with empty strings)
+```
+df = pd.read_csv('./data/all_data.csv')
+df['description'] = df['description'].fillna('')
+df['title'] = df['title'].fillna('')
+df['text'] = df['description'] + df['title']
+predicted_labels = classifier.predict(df['text'])
+df = df.assign(label=predicted_labels)
+```
