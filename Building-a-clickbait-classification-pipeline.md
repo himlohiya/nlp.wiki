@@ -81,3 +81,23 @@ pipeline = Pipeline(steps)
 predicted_labels = cross_val_predict(pipeline, training.full_content, training.label)
 pipeline_performance(training.label, predicted_labels)
 ```
+
+Some parameters we can fiddle:
+
+stop_words - we can ignore certain words.
+ngram_range - We could also try pairs of words.
+C - the SVM has a property C that performs regularisation
+
+```
+gs_params = {
+    'vectorizer__stop_words': ['english', None],
+    'vectorizer__ngram_range': [(1, 1), (1, 2), (2, 2)],
+    'vectorizer__preprocessor': [mask_integers, None],
+    'classifier__C': [0.001, 0.01, 0.1, 1, 10, 100]
+}
+from sklearn.model_selection import GridSearchCV
+gs = GridSearchCV(pipeline, gs_params, n_jobs=-1)
+gs.fit(training.full_content, training.label)
+print(gs.best_params_)
+print(gs.best_score_)
+```
